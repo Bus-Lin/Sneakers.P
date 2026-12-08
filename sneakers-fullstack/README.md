@@ -1,5 +1,3 @@
-# Personalizaci-n-de-Sneakers
-# Personalizaci-n-de-Sneakers
 # Sneakers Custom — Sistema Full-Stack de Gestión de Personalización
 
 Aplicación web full-stack para la administración de un catálogo de diseños de calzado personalizado y la gestión de pedidos asociados. Implementa una arquitectura desacoplada con **React + Vite** en el frontend, **Node.js + Express + SQLite** en el backend, autenticación mediante **Supabase Auth (JWT)**, control de acceso basado en roles (**RBAC**) y documentación interactiva **OpenAPI / Swagger**.
@@ -58,3 +56,62 @@ sneakers-fullstack/
 │   └── package.json
 ├── .gitignore
 └── README.md
+```
+
+---
+
+## Seguridad, Roles y Reglas de Negocio
+
+* **Autenticación (`401 Unauthorized`):** Todas las rutas bajo `/api/disenos` y `/api/pedidos` exigen un encabezado `Authorization: Bearer <JWT>` válido emitido por Supabase Auth.
+* **Autorización RBAC (`403 Forbidden`):**
+  * **Operador (por defecto):** Puede consultar (`GET`), crear (`POST`) y actualizar (`PUT`) diseños y pedidos.
+  * **Administrador (`app_metadata.role = "admin"`):** Único rol autorizado para ejecutar operaciones de eliminación (`DELETE`).
+* **Integridad Referencial (`409 Conflict`):** El sistema impide eliminar un diseño del catálogo si existen pedidos vinculados a su `diseno_id`.
+* **Validación de Negocio (`400 Bad Request`):** No se permite registrar pedidos asociados a un diseño cuyo estado sea `inactivo`.
+
+---
+
+## Instalación y Ejecución Local
+
+### 1. Clonar el repositorio
+```bash
+git clone https://github.com/Mente-Universitaria/Sneakers.P.git
+cd Sneakers.P/sneakers-fullstack
+```
+
+### 2. Configurar y levantar el Backend
+Abre una terminal en la carpeta `backend`:
+```bash
+cd backend
+npm install
+```
+Crea el archivo `.env` a partir de `.env.example` y completa tus credenciales de Supabase:
+```env
+PORT=3000
+SUPABASE_URL=https://tu-proyecto.supabase.co
+SUPABASE_ANON_KEY=tu_clave_publica_anon
+```
+Inicia el servidor:
+```bash
+npm run dev
+```
+* **API Base:** `http://localhost:3000/api`
+* **Documentación Swagger:** `http://localhost:3000/api-docs`
+
+### 3. Configurar y levantar el Frontend
+Abre una segunda terminal en la carpeta `frontend`:
+```bash
+cd frontend
+npm install
+```
+Crea el archivo `.env` a partir de `.env.example`:
+```env
+VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+VITE_SUPABASE_ANON_KEY=tu_clave_publica_anon
+VITE_API_URL=http://localhost:3000/api
+```
+Inicia la aplicación web:
+```bash
+npm run dev
+```
+* **Aplicación Web:** `http://localhost:5173`
