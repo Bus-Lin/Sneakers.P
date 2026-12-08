@@ -1,0 +1,8 @@
+node_modules/
+.env
+backend/.env
+frontend/.env
+*.sqlite
+*.sqlite-journal
+frontend/dist/
+.DS_Store
